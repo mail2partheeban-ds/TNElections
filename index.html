@@ -412,6 +412,310 @@ canvas { max-width:100%; }
 .ts-parties { flex:1; display:flex; flex-wrap:wrap; gap:5px; }
 .ts-total { font-family:'DM Mono',monospace; font-size:16px; font-weight:600; min-width:60px; text-align:right; }
 .ts-parties-count { font-size:12px; color:var(--muted); min-width:55px; text-align:right; }
+
+/* ========== MOBILE-FRIENDLY RESPONSIVE STYLES ========== */
+
+/* Mobile nav: hamburger-style horizontal scroll */
+@media (max-width: 768px) {
+
+  /* Header */
+  .header {
+    padding: 16px 16px 0;
+  }
+  .header-top {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .header-title h1 {
+    font-size: 20px;
+  }
+  .header-title p {
+    font-size: 11px;
+  }
+  .flag-stripe .stripe {
+    width: 28px;
+    height: 6px;
+  }
+
+  /* Header stats: horizontal scroll */
+  .header-stats {
+    display: flex;
+    overflow-x: auto;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-top: 1px solid var(--border);
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .header-stats::-webkit-scrollbar { display: none; }
+  .hstat {
+    padding: 12px 20px;
+    flex-shrink: 0;
+    border-left: 1px solid var(--border);
+  }
+  .hstat:first-child { border-left: none; padding-left: 0; }
+  .hstat-num {
+    font-size: 24px;
+  }
+
+  /* Nav tabs: horizontal scroll */
+  .nav-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    white-space: nowrap;
+    display: flex;
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 12px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Main content */
+  .main {
+    padding: 16px;
+  }
+
+  /* All 2/3/4 column grids collapse to 1 column */
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Scenario grid */
+  .scenario-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Card padding */
+  .card {
+    padding: 16px;
+  }
+  .card-title {
+    font-size: 15px;
+  }
+
+  /* Seat allocation donut — stack vertically */
+  .card > div[style*="display:flex"][style*="gap:32px"] {
+    flex-direction: column !important;
+    gap: 20px !important;
+    align-items: center !important;
+  }
+
+  /* Donut canvas: smaller on mobile */
+  div[style*="width:220px"][style*="height:220px"] {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  /* Stat boxes: 2-col grid on mobile */
+  .grid-3.stat-boxes,
+  .card .grid-3 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Alliance row: compact layout */
+  .alliance-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+  }
+  .alliance-seats {
+    font-size: 28px;
+    min-width: 56px;
+  }
+
+  /* Data tables: scrollable container */
+  .scroll-table {
+    max-height: 340px;
+    overflow-x: auto;
+  }
+  .data-table {
+    min-width: 480px;
+  }
+
+  /* Filter bar: stack vertically */
+  .filter-bar {
+    flex-direction: column;
+  }
+  .filter-input {
+    min-width: unset;
+    width: 100%;
+  }
+  .filter-select {
+    width: 100%;
+  }
+
+  /* Histogram labels: shorter */
+  .histogram-label {
+    width: 70px;
+    font-size: 11px;
+  }
+
+  /* Top scenario items: wrap */
+  .top-scenario-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Candidate profile gender grid: 2 col */
+  div[style*="grid-template-columns:1fr 1fr 1fr 1fr"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Education chart insight panel: stack */
+  div[style*="grid-template-columns:2fr 1fr"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Outlier findings: 1 col */
+  div[style*="grid-template-columns:1fr 1fr 1fr"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* Insights grid: 1 col */
+  div[style*="grid-template-columns:1fr 1fr"][style*="margin-bottom:20px"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Coalition combo list rows: wrap party chips */
+  #scenarioList > div {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  /* Profiles legend strip: wrap */
+  div[style*="display:flex"][style*="padding:14px 20px"] {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  /* Age/margin stat box rows: flex wrap */
+  div[style*="display:flex; gap:0; margin-bottom:20px; border"] {
+    flex-wrap: wrap !important;
+  }
+  div[style*="display:flex; gap:0; margin-bottom:20px; border"] > div {
+    flex: 1 1 30% !important;
+  }
+
+  /* Charts: ensure they don't overflow */
+  .chart-container,
+  div[style*="height:200px"],
+  div[style*="height:220px"],
+  div[style*="height:250px"],
+  div[style*="height:260px"],
+  div[style*="height:300px"],
+  div[style*="height:320px"] {
+    overflow-x: auto;
+  }
+
+  /* Combo count card header: wrap */
+  div[style*="display:flex; align-items:center; margin-bottom:16px; gap:12px"] {
+    flex-wrap: wrap !important;
+  }
+
+  /* Party bar chart on small screens */
+  #partyBar {
+    min-height: 180px;
+  }
+
+  /* Scenario list: reduce max height */
+  .scenario-list {
+    max-height: 400px;
+  }
+
+  /* Blocked combos: wrap */
+  div[style*="display:flex; align-items:center; gap:8px; padding:8px 12px"] {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* TVK coalition partner chips: wrap */
+  div[style*="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px"] {
+    gap: 6px !important;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    padding: 16px;
+  }
+  .highlight-box p {
+    font-size: 12px;
+  }
+
+  /* Mini stat row: wrap */
+  div[style*="display:flex; gap:24px"] {
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+  }
+
+  /* Party table inside coalition partners */
+  div[style*="display:flex; flex-direction:column; gap:8px"] .party-chip {
+    font-size: 12px !important;
+    padding: 5px 10px !important;
+  }
+
+  /* General inline flex rows that need wrapping */
+  .ts-parties {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  /* Frequency bars in insights: compact */
+  div[style*="display:flex; align-items:center; gap:8px; font-size:11px"] span[style*="width:52px"] {
+    min-width: 40px;
+    width: 40px !important;
+  }
+
+  /* Stack pairs of cards that use inline display:grid */
+  div[style*="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px"] {
+    grid-template-columns: 1fr !important;
+  }
+  div[style*="display:grid; grid-template-columns:1fr 1fr; gap:20px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .header-title h1 {
+    font-size: 17px;
+  }
+  .hstat-num {
+    font-size: 20px;
+  }
+  .tab-btn {
+    font-size: 11px;
+    padding: 10px 10px;
+  }
+  .alliance-seats {
+    font-size: 22px;
+  }
+  .stat-box-num {
+    font-size: 22px;
+  }
+  /* Gender donuts: single column */
+  div[style*="grid-template-columns:1fr 1fr"][style*="gap:24px"] {
+    grid-template-columns: 1fr !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -452,7 +756,7 @@ canvas { max-width:100%; }
       </div>
     </div>
   </div>
-  <nav class="nav-tabs">
+  <nav class="nav-tabs" id="navTabs">
     <button class="tab-btn active" onclick="showTab('summary')">📊 Overview</button>
     <button class="tab-btn" onclick="showTab('alliance')">🤝 Alliances</button>
     <button class="tab-btn" onclick="showTab('parties')">🗳 Party Analysis</button>
@@ -1979,6 +2283,47 @@ function filterCombos() { renderCombos(); }
 
 // Init combo list
 setTimeout(renderCombos, 100);
+
+// ===== MOBILE ENHANCEMENTS =====
+(function() {
+  function isMobile() { return window.innerWidth <= 768; }
+
+  function applyMobileLayouts() {
+    if (!isMobile()) return;
+
+    // Force all inline-style grids to 1 column on mobile
+    document.querySelectorAll('[style]').forEach(el => {
+      const s = el.getAttribute('style') || '';
+      if (s.includes('grid-template-columns')) {
+        // Skip elements already handled or that should stay 2-col
+        el.style.gridTemplateColumns = '1fr';
+      }
+      // Stack all flex rows that have large fixed gaps indicating side-by-side layout
+      if (s.includes('display:flex') && s.includes('gap:32px')) {
+        el.style.flexDirection = 'column';
+        el.style.alignItems = 'center';
+      }
+    });
+
+    // Compact the header stats section label
+    const hstatLabels = document.querySelectorAll('.hstat-label');
+    hstatLabels.forEach(el => { el.style.fontSize = '10px'; });
+
+    // Add touch scroll hint to nav
+    const nav = document.querySelector('.nav-tabs');
+    if (nav) {
+      nav.title = 'Swipe to see more tabs';
+    }
+  }
+
+  // Run on load and on resize
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyMobileLayouts);
+  } else {
+    applyMobileLayouts();
+  }
+  window.addEventListener('resize', applyMobileLayouts);
+})();
 </script>
 </body>
 </html>
